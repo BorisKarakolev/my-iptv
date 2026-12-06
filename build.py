@@ -10,6 +10,7 @@ several places, only the best stream is kept. Edit the settings below.
 """
 import re
 import sys
+from pathlib import Path
 import urllib.request
 
 IPTV_ORG = "https://iptv-org.github.io/iptv"
@@ -35,6 +36,10 @@ CATEGORIES = [
     ("Cartoons", "kids"),
 ]
 CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
+
+# Streams that don't work, one URL per line. Delete a line to bring one back.
+# (The channel stays if another source has a different stream for it.)
+DEAD_URLS_FILE = Path(__file__).with_name("dead_urls.txt")
 
 # Quality: drop streams below this height (e.g. 576p). Unknown resolution is kept.
 MIN_HEIGHT = 720
@@ -153,7 +158,8 @@ def safe(label, fn, *args):
 
 
 def main(out="playlist.m3u"):
-    dropped = {"low quality": 0, "geo-blocked": 0, "duplicate": 0, "other country": 0}
+    dead = set(DEAD_URLS_FILE.read_text().split()) if DEAD_URLS_FILE.exists() else set()
+    dropped = {"not working": 0, "low quality": 0, "geo-blocked": 0, "duplicate": 0, "other country": 0}
     sources = {"iptv-org": 0, "Free-TV": 0}
     folders = {}  # folder -> {channel key: (channel, source)}
 
@@ -164,6 +170,9 @@ def main(out="playlist.m3u"):
             country = m.group(1).lower() if m else ""
             if countries and country not in countries:
                 dropped["other country"] += 1
+                continue
+            if ch["url"] in dead:
+                dropped["not working"] += 1
                 continue
             if ch["height"] and ch["height"] < MIN_HEIGHT:
                 dropped["low quality"] += 1
