@@ -1,60 +1,59 @@
 #!/usr/bin/env python3
-"""Build a personal M3U playlist from iptv-org lists.
+"""Build a personal M3U playlist from free, legal channel lists.
 
-Each source becomes its own group (folder) in the TV app.
-Edit SOURCES to add or remove countries/categories.
+Sources:
+  - iptv-org      https://github.com/iptv-org/iptv   (big, community list)
+  - Free-TV/IPTV  https://github.com/Free-TV/IPTV    (smaller, curated, HD-focused)
+
+Each folder on the TV is filled from both sources; when the same channel is in
+several places, only the best stream is kept. Edit the settings below.
 """
 import re
 import sys
 import urllib.request
 
-BASE = "https://iptv-org.github.io/iptv"
+IPTV_ORG = "https://iptv-org.github.io/iptv"
+FREE_TV = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
 
-# (group name shown on TV, iptv-org playlist path[, only these channel countries])
-CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
-SOURCES = [
-    ("Bulgaria", "countries/bg.m3u"),
-    ("Macedonia", "countries/mk.m3u"),
-    ("Serbia", "countries/rs.m3u"),
-    ("Denmark", "countries/dk.m3u"),
-    ("UK", "countries/uk.m3u"),
-    ("USA", "countries/us.m3u"),
-    ("Russia", "countries/ru.m3u"),
-    ("Spain", "countries/es.m3u"),
-    ("Movies", "categories/movies.m3u", CATEGORY_COUNTRIES),
-    ("Sports", "categories/sports.m3u", CATEGORY_COUNTRIES),
-    ("Cartoons", "categories/animation.m3u", CATEGORY_COUNTRIES),
-    ("Cartoons", "categories/kids.m3u", CATEGORY_COUNTRIES),
+# Country folders: folder name -> (iptv-org country code, Free-TV group name)
+COUNTRIES = {
+    "Bulgaria": ("bg", "Bulgaria"),
+    "Macedonia": ("mk", "North Macedonia"),
+    "Serbia": ("rs", "Serbia"),
+    "Denmark": ("dk", "Denmark"),
+    "UK": ("uk", "UK"),
+    "USA": ("us", "USA"),
+    "Russia": ("ru", "Russia"),
+    "Spain": ("es", "Spain"),
+}
+
+# Category folders: (folder name, iptv-org category). Only channels from
+# CATEGORY_COUNTRIES are kept in these.
+CATEGORIES = [
+    ("Movies", "movies"),
+    ("Sports", "sports"),
+    ("Cartoons", "animation"),
+    ("Cartoons", "kids"),
 ]
+CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 
 # Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
 MIN_HEIGHT = 480
-# Geo-blocked channels (marked "[Geo-blocked]" by iptv-org) only work with a VPN
-# in the channel's country. True = remove them, False = keep them.
+# Geo-blocked channels only work with a VPN in the channel's country.
+# True = remove them, False = keep them (marked "[Geo-blocked]").
 SKIP_GEO_BLOCKED = False
 
 GROUP_RE = re.compile(r'group-title="[^"]*"')
 TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
-COUNTRY_RE = re.compile(r'tvg-id="[^"]*\.([a-z]{2})(?:@[^"]*)?"')
+COUNTRY_RE = re.compile(r'tvg-id="[^"]*\.([a-z]{2})(?:@[^"]*)?"', re.I)
 HEIGHT_RE = re.compile(r"\((\d{3,4})[pi]\)")
 TAGS_RE = re.compile(r"\s*(\(\d{3,4}[pi]\)|\[[^\]]*\])")
+CIRCLED_RE = re.compile(r"\s*[Ⓐ-Ⓩ]")  # Free-TV markers like Ⓢ Ⓖ Ⓨ
+FREE_TV_HD_HEIGHT = 720  # Free-TV marks non-HD channels with Ⓢ; others are HD
 
 
-def height(name):
-    m = HEIGHT_RE.search(name)
-    return int(m.group(1)) if m else 0
-
-
-def channel_key(extinf, name):
-    """Same channel = same tvg-id (ignoring @SD/@HD feed), else same cleaned name."""
-    m = TVG_ID_RE.search(extinf)
-    if m and m.group(1):
-        return m.group(1).lower()
-    return TAGS_RE.sub("", name).strip().lower()
-
-
-def fetch(path):
-    req = urllib.request.Request(f"{BASE}/{path}", headers={"User-Agent": "playlist-builder"})
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "playlist-builder"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", errors="replace")
 
@@ -76,62 +75,120 @@ def parse(text):
             extinf, extras = None, []
 
 
+def attr(extinf, name):
+    m = re.search(rf'{name}="([^"]*)"', extinf)
+    return m.group(1) if m else ""
+
+
 def set_group(extinf, group):
     tag = f'group-title="{group}"'
     if GROUP_RE.search(extinf):
         return GROUP_RE.sub(tag, extinf, count=1)
-    # insert before the ",Channel Name" part
     head, sep, name = extinf.partition(",")
     return f"{head} {tag}{sep}{name}"
 
 
-def main(out="playlist.m3u"):
-    # group -> channel key -> best entry; a channel may appear in several groups
+def channel(extinf, extras, url, height, geo, part_time):
+    head, _, name = extinf.rpartition(",")
+    return {"head": head, "name": name, "extras": extras, "url": url,
+            "height": height, "geo": geo, "part_time": part_time}
+
+
+def from_iptv_org(path):
+    for extinf, extras, url in parse(fetch(f"{IPTV_ORG}/{path}")):
+        name = extinf.rpartition(",")[2]
+        m = HEIGHT_RE.search(name)
+        yield channel(extinf, extras, url, int(m.group(1)) if m else 0,
+                      "[Geo-blocked]" in name, "[Not 24/7]" in name)
+
+
+def from_free_tv():
+    """Return {Free-TV group: [channels]}; markers turned into iptv-org style."""
     groups = {}
+    for extinf, extras, url in parse(fetch(FREE_TV)):
+        if "youtube.com" in url or "youtu.be" in url:
+            continue  # TV IPTV apps can't play YouTube pages
+        head, _, name = extinf.rpartition(",")
+        head = CIRCLED_RE.sub("", head)  # also in tvg-name
+        geo = "Ⓖ" in name
+        height = 0 if "Ⓢ" in name else FREE_TV_HD_HEIGHT
+        clean = CIRCLED_RE.sub("", name).strip() + (" [Geo-blocked]" if geo else "")
+        groups.setdefault(attr(extinf, "group-title"), []).append(
+            channel(f"{head},{clean}", extras, url, height, geo, False))
+    return groups
+
+
+def key(ch):
+    """Same channel = same tvg-id (ignoring @SD/@HD feed), else same cleaned name."""
+    m = TVG_ID_RE.search(ch["head"])
+    if m and m.group(1):
+        return m.group(1).lower()
+    return TAGS_RE.sub("", ch["name"]).strip().lower()
+
+
+def score(ch):
+    # higher resolution first, then 24/7 streams, then not geo-blocked
+    return (ch["height"], not ch["part_time"], not ch["geo"])
+
+
+def safe(label, fn, *args):
+    try:
+        return list(fn(*args))
+    except Exception as e:
+        print(f"WARN: could not fetch {label}: {e}", file=sys.stderr)
+        return []
+
+
+def main(out="playlist.m3u"):
     dropped = {"low quality": 0, "geo-blocked": 0, "duplicate": 0, "other country": 0}
-    for group, path, *only in SOURCES:
-        countries = only[0] if only else None
-        try:
-            text = fetch(path)
-        except Exception as e:
-            print(f"WARN: could not fetch {path}: {e}", file=sys.stderr)
-            continue
-        best = groups.setdefault(group, {})
-        for extinf, extras, url in parse(text):
-            name = extinf.rpartition(",")[2]
+    sources = {"iptv-org": 0, "Free-TV": 0}
+    folders = {}  # folder -> {channel key: (channel, source)}
+
+    def add(folder, channels, source, countries=None):
+        best = folders.setdefault(folder, {})
+        for ch in channels:
             if countries:
-                m = COUNTRY_RE.search(extinf)
-                if not m or m.group(1) not in countries:
+                m = COUNTRY_RE.search(ch["head"])
+                if not m or m.group(1).lower() not in countries:
                     dropped["other country"] += 1
                     continue
-            h = height(name)
-            if h and h < MIN_HEIGHT:
+            if ch["height"] and ch["height"] < MIN_HEIGHT:
                 dropped["low quality"] += 1
                 continue
-            if SKIP_GEO_BLOCKED and "[Geo-blocked]" in name:
+            if SKIP_GEO_BLOCKED and ch["geo"]:
                 dropped["geo-blocked"] += 1
                 continue
-            key = channel_key(extinf, name)
-            # prefer higher resolution, then streams that are 24/7 and not geo-blocked
-            score = (h, "[Not 24/7]" not in name, "[Geo-blocked]" not in name)
-            if key in best:
+            k = key(ch)
+            if k in best:
                 dropped["duplicate"] += 1
-                if score <= best[key][0]:
-                    continue
-            best[key] = (score, name, [set_group(extinf, group), *extras, url])
+                if score(ch) <= score(best[k][0]):
+                    continue  # ties keep the first one (Free-TV, it's curated)
+            best[k] = (ch, source)
+
+    free_tv = safe("Free-TV", lambda: from_free_tv().items())
+    free_tv = dict(free_tv)
+    for folder, (code, ft_group) in COUNTRIES.items():
+        add(folder, free_tv.get(ft_group, []), "Free-TV")
+        add(folder, safe(code, from_iptv_org, f"countries/{code}.m3u"), "iptv-org")
+    for folder, cat in CATEGORIES:
+        add(folder, safe(cat, from_iptv_org, f"categories/{cat}.m3u"), "iptv-org",
+            CATEGORY_COUNTRIES)
 
     lines = ["#EXTM3U"]
     counts = {}
-    for group, best in groups.items():
-        for _, _, entry in sorted(best.values(), key=lambda e: e[1].lower()):
-            lines += entry
+    for folder, best in folders.items():
+        for ch, source in sorted(best.values(), key=lambda e: e[0]["name"].lower()):
+            lines += [set_group(f"{ch['head']},{ch['name']}", folder), *ch["extras"], ch["url"]]
+            sources[source] += 1
         if best:
-            counts[group] = len(best)
-    print("Dropped:", ", ".join(f"{n} {k}" for k, n in dropped.items()))
+            counts[folder] = len(best)
     if not counts:
         sys.exit("ERROR: no channels fetched, not overwriting playlist")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+    print("Dropped:", ", ".join(f"{n} {k}" for k, n in dropped.items()))
+    print("From:   ", ", ".join(f"{n} {k}" for k, n in sources.items()))
     for g, n in counts.items():
         print(f"{g:10} {n:5} channels")
     print(f"{'TOTAL':10} {sum(counts.values()):5} -> {out}")
