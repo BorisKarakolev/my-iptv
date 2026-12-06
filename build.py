@@ -10,7 +10,8 @@ import urllib.request
 
 BASE = "https://iptv-org.github.io/iptv"
 
-# (group name shown on TV, iptv-org playlist path)
+# (group name shown on TV, iptv-org playlist path[, only these channel countries])
+CARTOON_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 SOURCES = [
     ("Bulgaria", "countries/bg.m3u"),
     ("Macedonia", "countries/mk.m3u"),
@@ -22,8 +23,8 @@ SOURCES = [
     ("Spain", "countries/es.m3u"),
     ("Movies", "categories/movies.m3u"),
     ("Sports", "categories/sports.m3u"),
-    ("Cartoons", "categories/animation.m3u"),
-    ("Cartoons", "categories/kids.m3u"),
+    ("Cartoons", "categories/animation.m3u", CARTOON_COUNTRIES),
+    ("Cartoons", "categories/kids.m3u", CARTOON_COUNTRIES),
 ]
 
 # Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
@@ -34,6 +35,7 @@ SKIP_GEO_BLOCKED = False
 
 GROUP_RE = re.compile(r'group-title="[^"]*"')
 TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
+COUNTRY_RE = re.compile(r'tvg-id="[^"]*\.([a-z]{2})(?:@[^"]*)?"')
 HEIGHT_RE = re.compile(r"\((\d{3,4})[pi]\)")
 TAGS_RE = re.compile(r"\s*(\(\d{3,4}[pi]\)|\[[^\]]*\])")
 
@@ -86,8 +88,9 @@ def set_group(extinf, group):
 def main(out="playlist.m3u"):
     # group -> channel key -> best entry; a channel may appear in several groups
     groups = {}
-    dropped = {"low quality": 0, "geo-blocked": 0, "duplicate": 0}
-    for group, path in SOURCES:
+    dropped = {"low quality": 0, "geo-blocked": 0, "duplicate": 0, "other country": 0}
+    for group, path, *only in SOURCES:
+        countries = only[0] if only else None
         try:
             text = fetch(path)
         except Exception as e:
@@ -96,6 +99,11 @@ def main(out="playlist.m3u"):
         best = groups.setdefault(group, {})
         for extinf, extras, url in parse(text):
             name = extinf.rpartition(",")[2]
+            if countries:
+                m = COUNTRY_RE.search(extinf)
+                if not m or m.group(1) not in countries:
+                    dropped["other country"] += 1
+                    continue
             h = height(name)
             if h and h < MIN_HEIGHT:
                 dropped["low quality"] += 1
