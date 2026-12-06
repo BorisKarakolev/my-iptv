@@ -17,7 +17,6 @@ FREE_TV = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
 
 # Country folders: folder name -> (iptv-org country code, Free-TV group name)
 COUNTRIES = {
-    "Bulgaria": ("bg", "Bulgaria"),
     "Macedonia": ("mk", "North Macedonia"),
     "Serbia": ("rs", "Serbia"),
     "Denmark": ("dk", "Denmark"),
