@@ -46,6 +46,7 @@ GEO_KEEP_COUNTRIES = {"dk", "mk"}  # Denmark: you live there; Macedonia: with VP
 GROUP_RE = re.compile(r'group-title="[^"]*"')
 TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
 COUNTRY_RE = re.compile(r'tvg-id="[^"]*\.([a-z]{2})(?:@[^"]*)?"', re.I)
+USER_AGENT_RE = re.compile(r'\s*(?:http-)?user-agent="([^"]*)"', re.I)
 HEIGHT_RE = re.compile(r"\((\d{3,4})[pi]\)")
 TAGS_RE = re.compile(r"\s*(\(\d{3,4}[pi]\)|\[[^\]]*\])")
 CIRCLED_RE = re.compile(r"\s*[Ⓐ-Ⓩ]")  # Free-TV markers like Ⓢ Ⓖ Ⓨ
@@ -88,7 +89,19 @@ def set_group(extinf, group):
     return f"{head} {tag}{sep}{name}"
 
 
+def move_user_agent(extinf, extras):
+    """Keep the user agent only as #EXTVLCOPT: its comma ("KHTML, like Gecko")
+    makes TV apps misread the name and group."""
+    m = USER_AGENT_RE.search(extinf)
+    if not m:
+        return extinf, extras
+    if not any(e.startswith("#EXTVLCOPT:http-user-agent=") for e in extras):
+        extras = [*extras, f"#EXTVLCOPT:http-user-agent={m.group(1)}"]
+    return USER_AGENT_RE.sub("", extinf), extras
+
+
 def channel(extinf, extras, url, height, geo, part_time):
+    extinf, extras = move_user_agent(extinf, extras)
     head, _, name = extinf.rpartition(",")
     return {"head": head, "name": name, "extras": extras, "url": url,
             "height": height, "geo": geo, "part_time": part_time}
