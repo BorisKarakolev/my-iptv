@@ -36,6 +36,45 @@ CATEGORIES = [
     ("Cartoons", "kids"),
 ]
 CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
+# Extra channels kept in the category folders whatever their country (tvg-id).
+EXTRA_CHANNELS = {
+    # Sports
+    "Africa24Sport.fr@SD",  # Africa 24 Sport (1080p)
+    "CricketGold.au@SD",  # Cricket Gold (1080p)
+    "DAZNDartsxPlutoTV.de@DACH",  # DAZN Darts x Pluto TV
+    "DAZNHeldinnenxPlutoTV.de@DACH",  # DAZN Heldinnen x Pluto TV
+    "ITVDeportes.mx@SD",  # ITV Deportes (720p)
+    "InTrouble.nl@SD",  # InTrouble (1080p)
+    "KTVSport.kw@SD",  # KTV Sport (1080p)
+    "KTVSportPlus.kw@SD",  # KTV Sport Plus (1080p)
+    "PlutoTVHandbollHighlights.se@SE",  # Pluto TV Handboll Highlights
+    "PlutoTVHandbollLive.se@SE",  # Pluto TV Handboll Live
+    "PlutoTVSport.de@IT",  # Pluto TV Sport (Germany)
+    "WorldofFreesports.de@SD",  # World of Freesports (1080p)
+    # Movies
+    "PlutoTVKomedi.se@SE",  # Pluto TV Komedi
+    "PlutoTVKomedie.se@NO",  # Pluto TV Komedie
+    "PlutoTVKultfilmer.se@NO",  # Pluto TV Kultfilmer NO
+    "PlutoTVKultfilmer.se@SE",  # Pluto TV Kultfilmer
+    "PlutoTVRomantikk.se@NO",  # Pluto TV Romantikk
+    # Cartoons
+    "DrakeJosh.de@DACH",  # Drake & Josh
+    "ETV2.ee@SD",  # ETV 2 (720p)
+    "KiKA.de@SD",  # KiKA (1080p) [Not 24/7]
+    "NickJrClub.de@DACH",  # Nick Jr. Club (Germany) (720p)
+    "NickelodeonClassics.de@DACH",  # Nickelodeon Classics (720p)
+    "PlutoTVKlassisketegnefilmer.se@NO",  # Pluto TV Klassiske tegnefilmer (720p)
+    "PlutoTVStarTrekAnimation.de@DACH",  # Pluto TV Star Trek: Animation
+    "PlutoTVSuperKids.de@FR",  # Pluto TV Super Kids
+    "PlutoTVTecknadeklassiker.se@SE",  # Pluto TV Tecknade klassiker (720p)
+    "PlutoTVTecknat.se@SE",  # Pluto TV Tecknat (720p)
+    "PlutoTVToons.de@FR",  # Pluto TV Toons FR (720p)
+    "SpongeBobSchwammkopf.de@DACH",  # SpongeBob Schwammkopf (720p)
+    "SvampBobFyrkant.se@SE",  # SvampBob Fyrkant (720p)
+    "TeenageMutantNinjaTurtles.de@IT",  # Teenage Mutant Ninja Turtles (720p)
+    "ZooMoo.sg@SD",  # ZooMoo (1080p)
+    "ducktv.sk@SD",  # ducktv (720p)
+}
 
 # Streams that don't work, one URL per line. Delete a line to bring one back.
 # (The channel stays if another source has a different stream for it.)
@@ -168,7 +207,8 @@ def main(out="playlist.m3u"):
         for ch in channels:
             m = COUNTRY_RE.search(ch["head"])
             country = m.group(1).lower() if m else ""
-            if countries and country not in countries:
+            wanted = attr(ch["head"], "tvg-id") in EXTRA_CHANNELS
+            if countries and country not in countries and not wanted:
                 dropped["other country"] += 1
                 continue
             if ch["url"] in dead:
