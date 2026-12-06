@@ -39,7 +39,7 @@ CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 # Channels to always leave out (dead or not free). A channel is removed if its
 # name starts with one of these (case doesn't matter).
 EXCLUDE = [
-    "Arena Sport Premium",  # dead (404), paid channel
+    "",  # dead (404), paid channel
 ]
 # Individual dead streams (the channel stays if another source has a working one)
 DEAD_URLS = {
