@@ -48,7 +48,7 @@ DEAD_URLS = {
 MIN_HEIGHT = 720
 # Geo-blocked channels only work from (or with a VPN in) the channel's country.
 # True = remove them, except channels from GEO_KEEP_COUNTRIES.
-SKIP_GEO_BLOCKED = True
+SKIP_GEO_BLOCKED = False
 GEO_KEEP_COUNTRIES = {"dk", "mk"}  # Denmark: you live there; Macedonia: with VPN
 
 GROUP_RE = re.compile(r'group-title="[^"]*"')
