@@ -26,7 +26,29 @@ SOURCES = [
     ("Cartoons", "categories/kids.m3u"),
 ]
 
+# Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
+MIN_HEIGHT = 480
+# Geo-blocked channels (marked "[Geo-blocked]" by iptv-org) only work with a VPN
+# in the channel's country. True = remove them, False = keep them.
+SKIP_GEO_BLOCKED = False
+
 GROUP_RE = re.compile(r'group-title="[^"]*"')
+TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
+HEIGHT_RE = re.compile(r"\((\d{3,4})[pi]\)")
+TAGS_RE = re.compile(r"\s*(\(\d{3,4}[pi]\)|\[[^\]]*\])")
+
+
+def height(name):
+    m = HEIGHT_RE.search(name)
+    return int(m.group(1)) if m else 0
+
+
+def channel_key(extinf, name):
+    """Same channel = same tvg-id (ignoring @SD/@HD feed), else same cleaned name."""
+    m = TVG_ID_RE.search(extinf)
+    if m and m.group(1):
+        return m.group(1).lower()
+    return TAGS_RE.sub("", name).strip().lower()
 
 
 def fetch(path):
@@ -62,21 +84,42 @@ def set_group(extinf, group):
 
 
 def main(out="playlist.m3u"):
-    seen = set()  # (group, url) - same channel may appear in several groups
-    lines = ["#EXTM3U"]
-    counts = {}
+    # group -> channel key -> best entry; a channel may appear in several groups
+    groups = {}
+    dropped = {"low quality": 0, "geo-blocked": 0, "duplicate": 0}
     for group, path in SOURCES:
         try:
             text = fetch(path)
         except Exception as e:
             print(f"WARN: could not fetch {path}: {e}", file=sys.stderr)
             continue
+        best = groups.setdefault(group, {})
         for extinf, extras, url in parse(text):
-            if (group, url) in seen:
+            name = extinf.rpartition(",")[2]
+            h = height(name)
+            if h and h < MIN_HEIGHT:
+                dropped["low quality"] += 1
                 continue
-            seen.add((group, url))
-            lines += [set_group(extinf, group), *extras, url]
-            counts[group] = counts.get(group, 0) + 1
+            if SKIP_GEO_BLOCKED and "[Geo-blocked]" in name:
+                dropped["geo-blocked"] += 1
+                continue
+            key = channel_key(extinf, name)
+            # prefer higher resolution, then streams that are 24/7 and not geo-blocked
+            score = (h, "[Not 24/7]" not in name, "[Geo-blocked]" not in name)
+            if key in best:
+                dropped["duplicate"] += 1
+                if score <= best[key][0]:
+                    continue
+            best[key] = (score, name, [set_group(extinf, group), *extras, url])
+
+    lines = ["#EXTM3U"]
+    counts = {}
+    for group, best in groups.items():
+        for _, _, entry in sorted(best.values(), key=lambda e: e[1].lower()):
+            lines += entry
+        if best:
+            counts[group] = len(best)
+    print("Dropped:", ", ".join(f"{n} {k}" for k, n in dropped.items()))
     if not counts:
         sys.exit("ERROR: no channels fetched, not overwriting playlist")
     with open(out, "w", encoding="utf-8") as f:
