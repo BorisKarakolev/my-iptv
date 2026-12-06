@@ -11,7 +11,7 @@ import urllib.request
 BASE = "https://iptv-org.github.io/iptv"
 
 # (group name shown on TV, iptv-org playlist path[, only these channel countries])
-CARTOON_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
+CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 SOURCES = [
     ("Bulgaria", "countries/bg.m3u"),
     ("Macedonia", "countries/mk.m3u"),
@@ -21,10 +21,10 @@ SOURCES = [
     ("USA", "countries/us.m3u"),
     ("Russia", "countries/ru.m3u"),
     ("Spain", "countries/es.m3u"),
-    ("Movies", "categories/movies.m3u"),
-    ("Sports", "categories/sports.m3u"),
-    ("Cartoons", "categories/animation.m3u", CARTOON_COUNTRIES),
-    ("Cartoons", "categories/kids.m3u", CARTOON_COUNTRIES),
+    ("Movies", "categories/movies.m3u", CATEGORY_COUNTRIES),
+    ("Sports", "categories/sports.m3u", CATEGORY_COUNTRIES),
+    ("Cartoons", "categories/animation.m3u", CATEGORY_COUNTRIES),
+    ("Cartoons", "categories/kids.m3u", CATEGORY_COUNTRIES),
 ]
 
 # Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
