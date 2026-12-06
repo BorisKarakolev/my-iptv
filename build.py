@@ -45,10 +45,10 @@ EXCLUDE = [
 ]
 
 # Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
-MIN_HEIGHT = 480
+MIN_HEIGHT = 1080
 # Geo-blocked channels only work with a VPN in the channel's country.
 # True = remove them, False = keep them (marked "[Geo-blocked]").
-SKIP_GEO_BLOCKED = False
+SKIP_GEO_BLOCKED = True
 
 GROUP_RE = re.compile(r'group-title="[^"]*"')
 TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
