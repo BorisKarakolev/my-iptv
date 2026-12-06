@@ -38,9 +38,7 @@ CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 
 # Channels to always leave out (dead or not free). A channel is removed if its
 # name starts with one of these (case doesn't matter).
-EXCLUDE = [
-    "",  # dead (404), paid channel
-]
+
 # Individual dead streams (the channel stays if another source has a working one)
 DEAD_URLS = {
     "http://51.178.133.43:8081/tvstanici/s1/playlist.m3u8",  # iptv-org Sitel
@@ -153,17 +151,10 @@ def main(out="playlist.m3u"):
     dropped = {"excluded": 0, "low quality": 0, "geo-blocked": 0, "duplicate": 0, "other country": 0}
     sources = {"iptv-org": 0, "Free-TV": 0}
     folders = {}  # folder -> {channel key: (channel, source)}
-    excluded = tuple(e.lower() for e in EXCLUDE)
 
     def add(folder, channels, source, countries=None):
         best = folders.setdefault(folder, {})
         for ch in channels:
-            if ch["url"] in DEAD_URLS or \
-                    TAGS_RE.sub("", ch["name"]).strip().lower().startswith(excluded):
-                dropped["excluded"] += 1
-                continue
-            m = COUNTRY_RE.search(ch["head"])
-            country = m.group(1).lower() if m else ""
             if countries and country not in countries:
                 dropped["other country"] += 1
                 continue
