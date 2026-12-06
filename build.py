@@ -41,14 +41,18 @@ CATEGORY_COUNTRIES = {"mk", "us", "uk", "dk", "rs", "ru"}
 # name starts with one of these (case doesn't matter).
 EXCLUDE = [
     "Arena Sport Premium",  # dead (404), paid channel
-    "Sitel",                # stream not responding
 ]
+# Individual dead streams (the channel stays if another source has a working one)
+DEAD_URLS = {
+    "http://51.178.133.43:8081/tvstanici/s1/playlist.m3u8",  # iptv-org Sitel
+}
 
-# Quality: drop streams below this height (e.g. 360p). Unknown resolution is kept.
-MIN_HEIGHT = 1080
-# Geo-blocked channels only work with a VPN in the channel's country.
-# True = remove them, False = keep them (marked "[Geo-blocked]").
+# Quality: drop streams below this height (e.g. 576p). Unknown resolution is kept.
+MIN_HEIGHT = 720
+# Geo-blocked channels only work from (or with a VPN in) the channel's country.
+# True = remove them, except channels from GEO_KEEP_COUNTRIES.
 SKIP_GEO_BLOCKED = True
+GEO_KEEP_COUNTRIES = {"dk", "mk"}  # Denmark: you live there; Macedonia: with VPN
 
 GROUP_RE = re.compile(r'group-title="[^"]*"')
 TVG_ID_RE = re.compile(r'tvg-id="([^"@]*)')
@@ -155,18 +159,19 @@ def main(out="playlist.m3u"):
     def add(folder, channels, source, countries=None):
         best = folders.setdefault(folder, {})
         for ch in channels:
-            if TAGS_RE.sub("", ch["name"]).strip().lower().startswith(excluded):
+            if ch["url"] in DEAD_URLS or \
+                    TAGS_RE.sub("", ch["name"]).strip().lower().startswith(excluded):
                 dropped["excluded"] += 1
                 continue
-            if countries:
-                m = COUNTRY_RE.search(ch["head"])
-                if not m or m.group(1).lower() not in countries:
-                    dropped["other country"] += 1
-                    continue
+            m = COUNTRY_RE.search(ch["head"])
+            country = m.group(1).lower() if m else ""
+            if countries and country not in countries:
+                dropped["other country"] += 1
+                continue
             if ch["height"] and ch["height"] < MIN_HEIGHT:
                 dropped["low quality"] += 1
                 continue
-            if SKIP_GEO_BLOCKED and ch["geo"]:
+            if SKIP_GEO_BLOCKED and ch["geo"] and country not in GEO_KEEP_COUNTRIES:
                 dropped["geo-blocked"] += 1
                 continue
             k = key(ch)
