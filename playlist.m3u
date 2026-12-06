@@ -1,211 +1,23 @@
 #EXTM3U
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhDUkdET1tBVEECwMgMyhcR19SRFZd
 
 #EXTINF:-1 tvg-id="Arena Premium 1" tvg-logo="https://cdn-0.tvprofil.com/img/kanali-logo/Arena_Sport_1_Premium_RS_logo.png",Arena Premium 1
 https://mob.webtvstream.bhtelecom.ba/hls7/as_premium1.mpd?n=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhDUkdET1tBVEECwMgMyhcR19SRFZd
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhDUkdET1tBVEECwMgMyhcR19SRFZd
-#EXTINF:-1 tvg-id="Arena Premium 2" tvg-logo="https://cdn-0.tvprofil.com/img/kanali-logo/Arena_Sport_2_Premium_RS_logo.png",Arena Premium 2
-https://mob.webtvstream.bhtelecom.ba/hls7/as_premium2.mpd?n=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhDUkdET1tBVEECwMgMyhcR19SRFZd
-#EXTINF:-1 tvg-id="AlJazeeraBalkans.ba" tvg-logo="https://i.imgur.com/vMzCr8O.png" group-title="News",Al Jazeera Balkans
-https://live-hls-web-ajb.getaj.net/AJB/index.m3u8
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-https://mdfu.webtvstream.bhtelecom.ba/hls6/as_premium1.mpd?n=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="2" tvg-name"Arena_Premium_2" tvg-logo="https://cdn-0.tvprofil.com/img/kanali-logo/Arena_Sport_2_Premium_RS_logo.png",Arena Premium 2
 https://mob.webtvstream.bhtelecom.ba/hls6/as_premium2.mpd?n=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="3" tvg-name"Arena_Premium_3" tvg-logo="https://cdn-0.tvprofil.com/img/kanali-logo/Arena_Sport_3_Premium_RS_logo.png",Arena Premium 3
 https://mob.webtvstream.bhtelecom.ba/hls6/as_premium3.mpd?n=browserQ0RcVl5XWEJXWAPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="4" tvg-name"Arena_Sport_1" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-01-old2.png",Arena Sport 1
 https://mob.webtvstream.bhtelecom.ba/hls6/arena1.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="5" tvg-name"Arena_Sport_2" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-02-old2.png",Arena Sport 2
 https://mob.webtvstream.bhtelecom.ba/hls6/arena2.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="6" tvg-name"Arena_Sport_3" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-03-old2.png",Arena Sport 3
 https://mob.webtvstream.bhtelecom.ba/hls6/arena3.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="7" tvg-name"Arena_Sport_4" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-04-old2.png",Arena Sport 4
 https://mob.webtvstream.bhtelecom.ba/hls6/arena4.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="8" tvg-name"Arena_Sport_5" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-05-old2.png",Arena Sport 5
 https://mob.webtvstream.bhtelecom.ba/hls6/arena5.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
-#KODIPROP:inputstream.adaptive.license_key=https://prod.drm.webtvstream.bhtelecom.ba/license.php?system=wv&content_id=2a8e34cc1dd50ea5a896681e90893ea2&u=Q0RcVl5XWEJXWA%3D%3D&d=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
 #EXTINF:-1 tvg-id="9" tvg-name"Arena_Sport_6" tvg-logo="https://www.tvarenasport.ba/files/img/icons/chanel-06-old2.png",Arena Sport 6
 https://mob.webtvstream.bhtelecom.ba/hls6/arena6.mpd?n=browsernullPh0WDAYJCl1UQlpOST0fCwcGGRJTOD1KVERbQFdBOQwaX11ISQpTXV1BKh8UDQk9ACMKKAddWVZdS1hEQUQhJjUnOklDBQcKFlYuDwYfGllMIgYXGwQMXFhAV0dET1tBVEECwMgMyhcR19SRFZd
-
-##LATINO HD#
-
-#EXTINF:-1 group-title="LATINO HD",Sony
-http://rayito-tv.xyz:41001/elliot/elliot/30303
-#EXTINF:-1 group-title="LATINO HD",Warner Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30304
-#EXTINF:-1 group-title="LATINO HD",Universal Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30305
-#EXTINF:-1 group-title="LATINO HD",FX
-http://rayito-tv.xyz:41001/elliot/elliot/30306
-#EXTINF:-1 group-title="LATINO HD",A&E
-http://rayito-tv.xyz:41001/elliot/elliot/30307
-#EXTINF:-1 group-title="LATINO HD",AXN
-http://rayito-tv.xyz:41001/elliot/elliot/30308
-#EXTINF:-1 group-title="LATINO HD",TruTV
-http://rayito-tv.xyz:41001/elliot/elliot/30309
-#EXTINF:-1 group-title="LATINO HD",Comedy Central
-http://rayito-tv.xyz:41001/elliot/elliot/30310
-#EXTINF:-1 group-title="LATINO HD",E! entertainment
-http://rayito-tv.xyz:41001/elliot/elliot/30311
-#EXTINF:-1 group-title="LATINO HD",Syfy
-http://rayito-tv.xyz:41001/elliot/elliot/30312
-#EXTINF:-1 group-title="LATINO HD",Discovery ID
-http://rayito-tv.xyz:41001/elliot/elliot/30313
-#EXTINF:-1 group-title="LATINO HD",Discovery Kids
-http://rayito-tv.xyz:41001/elliot/elliot/30314
-#EXTINF:-1 group-title="LATINO HD",Disney Junior
-http://rayito-tv.xyz:41001/elliot/elliot/30315
-#EXTINF:-1 group-title="LATINO HD",Disney Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30316
-#EXTINF:-1 group-title="LATINO HD",Nick HD
-http://rayito-tv.xyz:41001/elliot/elliot/30317
-#EXTINF:-1 group-title="LATINO HD",Cartoon Network
-http://rayito-tv.xyz:41001/elliot/elliot/30318
-#EXTINF:-1 group-title="LATINO HD",Disney XD
-http://rayito-tv.xyz:41001/elliot/elliot/30319
-#EXTINF:-1 group-title="LATINO HD",Boomerang
-http://rayito-tv.xyz:41001/elliot/elliot/30320
-#EXTINF:-1 group-title="LATINO HD",History
-http://rayito-tv.xyz:41001/elliot/elliot/30321
-#EXTINF:-1 group-title="LATINO HD",Discovery World
-http://rayito-tv.xyz:41001/elliot/elliot/30322
-#EXTINF:-1 group-title="LATINO HD",Discovery Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30323
-#EXTINF:-1 group-title="LATINO HD",Discovery Home and Health
-http://rayito-tv.xyz:41001/elliot/elliot/30324
-#EXTINF:-1 group-title="LATINO HD",NatGeo Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30325
-#EXTINF:-1 group-title="LATINO HD",Lifetime
-http://rayito-tv.xyz:41001/elliot/elliot/30326
-#EXTINF:-1 group-title="LATINO HD",Discovery Science
-http://rayito-tv.xyz:41001/elliot/elliot/30327
-#EXTINF:-1 group-title="LATINO HD",TLC
-http://rayito-tv.xyz:41001/elliot/elliot/30328
-#EXTINF:-1 group-title="LATINO HD",Fox Premium Series
-http://rayito-tv.xyz:41001/elliot/elliot/30329
-#EXTINF:-1 group-title="LATINO HD",Fox Premium Movies
-http://rayito-tv.xyz:41001/elliot/elliot/30330
-#EXTINF:-1 group-title="LATINO HD",Cinecanal
-http://rayito-tv.xyz:41001/elliot/elliot/30331
-#EXTINF:-1 group-title="LATINO HD",TNT
-http://rayito-tv.xyz:41001/elliot/elliot/30332
-#EXTINF:-1 group-title="LATINO HD",Golden Plus
-http://rayito-tv.xyz:41001/elliot/elliot/30333
-#EXTINF:-1 group-title="LATINO HD",AMC
-http://rayito-tv.xyz:41001/elliot/elliot/30334
-#EXTINF:-1 group-title="LATINO HD",Morbido
-http://rayito-tv.xyz:41001/elliot/elliot/30335
-#EXTINF:-1 group-title="LATINO HD",Studio Universal
-http://rayito-tv.xyz:41001/elliot/elliot/30336
-#EXTINF:-1 group-title="LATINO HD",MTV
-http://rayito-tv.xyz:41001/elliot/elliot/30337
-#EXTINF:-1 group-title="LATINO HD",FX Movies
-http://rayito-tv.xyz:41001/elliot/elliot/30338
-#EXTINF:-1 group-title="LATINO HD",Discovery Theater
-http://rayito-tv.xyz:41001/elliot/elliot/30339
-#EXTINF:-1 group-title="LATINO HD",Animal Planet
-http://rayito-tv.xyz:41001/elliot/elliot/30340
-#EXTINF:-1 group-title="LATINO HD",Discovery Turbo
-http://rayito-tv.xyz:41001/elliot/elliot/30341
-#EXTINF:-1 group-title="LATINO HD",Space
-http://rayito-tv.xyz:41001/elliot/elliot/30342
-#EXTINF:-1 group-title="LATINO HD",Food Network
-http://rayito-tv.xyz:41001/elliot/elliot/30343
-#EXTINF:-1 group-title="LATINO HD",Fox Premium Action
-http://rayito-tv.xyz:41001/elliot/elliot/30344
-#EXTINF:-1 group-title="LATINO HD",Fox Sports 2
-http://rayito-tv.xyz:41001/elliot/elliot/30345
-#EXTINF:-1 group-title="LATINO HD",Espn MX
-http://rayito-tv.xyz:41001/elliot/elliot/30346
-#EXTINF:-1 group-title="LATINO HD",Fox
-http://rayito-tv.xyz:41001/elliot/elliot/30347
-#EXTINF:-1 group-title="LATINO HD",Natgeo Wild
-http://rayito-tv.xyz:41001/elliot/elliot/30348
-#EXTINF:-1 group-title="LATINO HD",Bitme
-http://rayito-tv.xyz:41001/elliot/elliot/30350
-#EXTINF:-1 group-title="LATINO HD",Cinemax
-http://rayito-tv.xyz:41001/elliot/elliot/30352
-#EXTINF:-1 group-title="LATINO HD",Max Prime
-http://rayito-tv.xyz:41001/elliot/elliot/30353
-#EXTINF:-1 group-title="LATINO HD",HBO
-http://rayito-tv.xyz:41001/elliot/elliot/30354
-#EXTINF:-1 group-title="LATINO HD",HBO 2
-http://rayito-tv.xyz:41001/elliot/elliot/30355
-#EXTINF:-1 group-title="LATINO HD",HBO Signature
-http://rayito-tv.xyz:41001/elliot/elliot/30356
-#EXTINF:-1 group-title="LATINO HD",HBO Family
-http://rayito-tv.xyz:41001/elliot/elliot/30357
-#EXTINF:-1 group-title="LATINO HD",HBO Plus
-http://rayito-tv.xyz:41001/elliot/elliot/30358
-#EXTINF:-1 group-title="LATINO HD",History 2
-http://rayito-tv.xyz:41001/elliot/elliot/30359
-#EXTINF:-1 group-title="LATINO HD",Golden Premier
-http://rayito-tv.xyz:41001/elliot/elliot/30360
-#EXTINF:-1 group-title="LATINO HD",Fox Premium Comedy
-http://rayito-tv.xyz:41001/elliot/elliot/30361
-#EXTINF:-1 group-title="LATINO HD",Imagen TV
-http://rayito-tv.xyz:41001/elliot/elliot/30362
-
-
-##KIDS#
-#EXTINF:-1 group-title="KIDS",Baby Tv
-http://rayito-tv.xyz:41001/elliot/elliot/30740
-#EXTINF:-1 group-title="KIDS",Discovery Kids
-http://rayito-tv.xyz:41001/elliot/elliot/30741
-#EXTINF:-1 group-title="KIDS",Disney Junior
-http://rayito-tv.xyz:41001/elliot/elliot/30742
-#EXTINF:-1 group-title="KIDS",Nick Junior
-http://rayito-tv.xyz:41001/elliot/elliot/30743
-#EXTINF:-1 group-title="KIDS",Disney Channel
-http://rayito-tv.xyz:41001/elliot/elliot/30744
-#EXTINF:-1 group-title="KIDS",NickToons
-http://rayito-tv.xyz:41001/elliot/elliot/30745
-#EXTINF:-1 group-title="KIDS",Nick
-http://rayito-tv.xyz:41001/elliot/elliot/30746
-#EXTINF:-1 group-title="KIDS",Cartoon Network
-http://rayito-tv.xyz:41001/elliot/elliot/30747
-#EXTINF:-1 group-title="KIDS",Disney XD
-http://rayito-tv.xyz:41001/elliot/elliot/30748
-#EXTINF:-1 group-title="KIDS",Boomerang
-http://rayito-tv.xyz:41001/elliot/elliot/30749
-#EXTINF:-1 group-title="KIDS",Tooncast
-http://rayito-tv.xyz:41001/elliot/elliot/30750
-#EXTINF:-1 group-title="KIDS",Baby First
-http://rayito-tv.xyz:41001/elliot/elliot/30751
-#EXTINF:-1 group-title="KIDS",Nick 2
-http://rayito-tv.xyz:41001/elliot/elliot/30752
-#EXTINF:-1 group-title="KIDS",Nat Geo Kids
-http://rayito-tv.xyz:41001/elliot/elliot/30753
-
 #EXTINF:-1 tvg-name="Alsat M" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_of_Alsat_TV_%282020-%29.svg/500px-Logo_of_Alsat_TV_%282020-%29.svg.png" tvg-id="Alsat.mk" tvg-chno="100" tvg-country="MK" group-title="Macedonia",Alsat M [Geo-blocked]
 https://vipottbpkstream.vip.hr/Content/onevip-hls/Live/Channel(Alsat_M)/index.m3u8
 #EXTINF:-1 tvg-id="ArenaSportPremiumM1.mk@SD" tvg-logo="https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png" group-title="Macedonia",Arena Sport Premium M1
